@@ -21,6 +21,9 @@ from werkzeug.utils import secure_filename
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
+from flask_login import UserMixin
+from datetime import datetime
+
 
 # ---- Load .env (if present) ----
 load_dotenv()
@@ -50,9 +53,9 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
-with app.app_context():
-    db.drop_all()
-    db.create_all()
+#with app.app_context():
+#   db.drop_all()
+#  db.create_all()
 migrate = Migrate(app, db)
 
 # ================== ROLE–PERMISSION MAPPING ==================
@@ -69,8 +72,8 @@ app.config['MAIL_PORT'] = int(os.environ.get("MAIL_PORT", 587))
 app.config['MAIL_USE_TLS'] = os.environ.get("MAIL_USE_TLS", "true").lower() == "true"
 app.config['MAIL_USE_SSL'] = False
 
-app.config['MAIL_USERNAME'] = os.environ.get("jobsour997@gmail.com")
-app.config['MAIL_PASSWORD'] = os.environ.get("iiprvglsjgieiiny")
+app.config['MAIL_USERNAME'] = os.environ.get("sp8424468@gmail.com")
+app.config['MAIL_PASSWORD'] = os.environ.get("bboirzzcartjlviq")
 app.config['MAIL_DEFAULT_SENDER'] = os.environ.get("MAIL_USERNAME")
 
 mail = Mail(app)
@@ -345,8 +348,6 @@ def assign_permissions():
 
 
 # -------------------- MODELS --------------------
-from flask_login import UserMixin
-from datetime import datetime
 
 class User(UserMixin, db.Model):
     __tablename__ = 'user'
